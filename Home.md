@@ -24,3 +24,11 @@ If you have any questions, you might find the solution on our  [Discord](https:/
 * Start the Minecraft server.
 * Configuration: In the config.yml file, you will find a rich set of configuration options.
 
+## Contact
+If you have any questions or need help, feel free to contact us on our [Discord](https://discord.gg/Zk6mxv7eMh) or write directly on PM
+
+## License
+This plugin is available under the MIT license. Details can be found in the LICENSE file.
+
+
+**Thank you for using PunisherX! I hope it meets your expectations. 😊**
