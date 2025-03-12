@@ -1,4 +1,4 @@
-# Commands
+
 
 * `/ban <player> (time) <reason> [--force]` - Command to ban a player. Immediately bans and kicks the player if they are online. The command is additionally secured against database connection loss by using the built-in Paper engine - BanList.
 * `/banip <ip|player> (time) <reason> [--force]` - Command to ban a player’s IP. Immediately bans and kicks the player if they are online, based on their IP or nickname. The command is additionally secured against database connection loss by using the built-in Paper engine command “/ban-ip”.
