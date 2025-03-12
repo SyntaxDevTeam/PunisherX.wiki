@@ -1,4 +1,4 @@
-# Permissions
+
 ## Commands
 * `punisherx.warn`
 * `punisherx.unwarn`
