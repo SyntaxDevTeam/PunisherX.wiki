@@ -1,5 +1,5 @@
 # Permissions
-## Commands:
+## Commands
 * `punisherx.warn`
 * `punisherx.unwarn`
 * `punisherx.mute`
@@ -22,7 +22,7 @@
 * `punisherx.export`
 * `punisherx.import`
 
-## Visibility of chat messages:
+## Visibility of chat messages
 * `punisherx.see.ban`
 * `punisherx.see.banip`
 * `punisherx.see.unban`
@@ -33,7 +33,8 @@
 * `punisherx.see.kick`
 * `punisherx.update.notify`
 
-## Bypass permissions (do not allow the command to be executed on authorized users):
+## Bypass permissions
+Do not allow the command to be executed on authorized users.
 * `punisherx.bypass.warn`
 * `punisherx.bypass.mute`
 * `punisherx.bypass.jail` (NEW)
