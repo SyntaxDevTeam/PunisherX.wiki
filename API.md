@@ -53,7 +53,7 @@ api.getLastTenPunishmentHistory(player.getUniqueId().toString()).thenAccept(puni
 });
 ```
 
-### ### Last 10 active punishment
+### Last 10 active punishment
 `getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>`
 Retrieves the last ten active punishments for a given player.
 
