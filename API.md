@@ -28,7 +28,8 @@ For Maven projects, use:
 
 ## API Methods
 
-### `getLastTenPunishmentHistory(uuid: String): CompletableFuture<List<PunishmentData>>`
+### Last 10 punishment history
+`getLastTenPunishmentHistory(uuid: String): CompletableFuture<List<PunishmentData>>`
 Retrieves the last ten punishment history records for a given player.
 
 #### Example Usage
@@ -52,7 +53,8 @@ api.getLastTenPunishmentHistory(player.getUniqueId().toString()).thenAccept(puni
 });
 ```
 
-### `getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>`
+### ### Last 10 active punishment
+`getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>`
 Retrieves the last ten active punishments for a given player.
 
 #### Example Usage
@@ -73,7 +75,8 @@ api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(puni
 });
 ```
 
-### `getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>`
+### Filtering active punishments
+`getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>`
 Retrieves all active punishments for a player, optionally filtered by type.
 
 ### Punishment Types
