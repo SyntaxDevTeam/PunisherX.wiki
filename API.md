@@ -76,6 +76,15 @@ api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(puni
 ### `getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>`
 Retrieves all active punishments for a player, optionally filtered by type.
 
+### Punishment Types
+PunisherX supports the following punishment types:
+- `KICK` - Player is kicked from the server.
+- `WARN` - Player receives a warning.
+- `MUTE` - Player is muted and cannot send chat messages.
+- `JAIL` - Player is jailed in a designated area.
+- `BAN` - Player is banned from the server.
+- `BANIP` - Player's IP is banned from the server.
+
 ### Response Example
 Each API call returns a list of `PunishmentData` objects:
 ```json
