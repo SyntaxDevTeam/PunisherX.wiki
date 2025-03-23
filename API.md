@@ -1,141 +1,114 @@
 ## Overview
-PunisherX API provides a way to manage and retrieve punishment data for players asynchronously. This API is designed to be lightweight, efficient, and non-blocking, ensuring smooth integration into your plugins without affecting server performance.
+PunisherX API provides a way for developers to interact with the punishment system of the PunisherX plugin. It allows querying active punishments, punishment history, and specific details about banned players.
 
-## Getting Started
-To use the PunisherX API in your plugin, ensure you have PunisherX installed on your server. Then, load the API using the Bukkit Services Manager:
+## Adding PunisherX to Your Project
+Since PunisherX is not yet available in a public repository, you need to add the compiled JAR manually to your project.
+
+1. Download the latest version of PunisherX (`PunisherX-1.4.0-DEV-all.jar`).
+2. Place it in the `libs` directory of your project.
+3. Add the following line to your `build.gradle.kts`:
 
 ```kotlin
-private lateinit var api: PunisherXApi
-
-override fun onEnable() {
-    api = server.servicesManager.load(PunisherXApi::class.java)
-        ?: run {
-            logger.severe("PunisherX API not found! Make sure the plugin is installed.")
-            return
-        }
-    logger.info("Successfully loaded PunisherX API!")
+dependencies {
+    compileOnly(files("libs/PunisherX-1.4.0-DEV-all.jar"))
 }
+```
+
+For Maven projects, use:
+```xml
+<dependencies>
+    <dependency>
+        <groupId>pl.syntaxdevteam</groupId>
+        <artifactId>PunisherX</artifactId>
+        <version>1.4.0-DEV</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
 ```
 
 ## API Methods
-All methods return `CompletableFuture`, allowing for asynchronous execution without blocking the main server thread.
 
-### 1. Retrieve Last 10 Punishment History Entries
+### `getLastTenPunishmentHistory(uuid: String): CompletableFuture<List<PunishmentData>>`
+Retrieves the last ten punishment history records for a given player.
+
+#### Example Usage
+##### Kotlin
 ```kotlin
-api.getLastTenPunishmentHistory(uuid).thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Punishment: ${punishment.type}, Reason: ${punishment.reason}, Expiry: ${punishment.end}, Issued By: ${punishment.operator}")
+val api: PunisherXApi = server.servicesManager.load(PunisherXApi::class.java) ?: return
+api.getLastTenPunishmentHistory(player.uniqueId.toString()).thenAccept { punishments ->
+    punishments.forEach {
+        println("Punishment: ${it.type}, Reason: ${it.reason}, Operator: ${it.operator}")
     }
 }
 ```
-#### Response Example:
+##### Java
+```java
+PunisherXApi api = Bukkit.getServer().getServicesManager().load(PunisherXApi.class);
+if (api == null) return;
+api.getLastTenPunishmentHistory(player.getUniqueId().toString()).thenAccept(punishments -> {
+    punishments.forEach(punishment -> {
+        System.out.println("Punishment: " + punishment.getType() + ", Reason: " + punishment.getReason() + ", Operator: " + punishment.getOperator());
+    });
+});
+```
+
+### `getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>`
+Retrieves the last ten active punishments for a given player.
+
+#### Example Usage
+##### Kotlin
+```kotlin
+api.getLastTenActivePunishments(player.uniqueId.toString()).thenAccept { punishments ->
+    punishments.forEach {
+        println("Active Punishment: ${it.type}, Reason: ${it.reason}, Ends: ${it.end}")
+    }
+}
+```
+##### Java
+```java
+api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(punishments -> {
+    punishments.forEach(punishment -> {
+        System.out.println("Active Punishment: " + punishment.getType() + ", Reason: " + punishment.getReason() + ", Ends: " + punishment.getEnd());
+    });
+});
+```
+
+### `getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>`
+Retrieves all active punishments for a player, optionally filtered by type.
+
+### Response Example
+Each API call returns a list of `PunishmentData` objects:
 ```json
 [
   {
-    "uuid": "player-uuid",
+    "id": 1,
+    "uuid": "b4d3c2e1-1234-5678-90ab-cdef12345678",
     "type": "BAN",
-    "reason": "Cheating",
-    "operator": "Admin",
-    "end": "2025-06-01T12:00:00Z"
+    "reason": "Hacking",
+    "start": "2025-03-20T15:30:00Z",
+    "end": "2025-04-20T15:30:00Z",
+    "name": "Notch",
+    "operator": "Admin123"
   },
-  ...
-]
-```
-
-### 2. Retrieve Last 10 Active Punishments
-```kotlin
-api.getLastTenActivePunishments(uuid).thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Active Punishment: ${punishment.type}, Reason: ${punishment.reason}, Expiry: ${punishment.end}")
-    }
-}
-```
-#### Response Example:
-```json
-[
   {
-    "uuid": "player-uuid",
+    "id": 2,
+    "uuid": "b4d3c2e1-1234-5678-90ab-cdef12345678",
     "type": "MUTE",
-    "reason": "Toxic behavior",
-    "operator": "Moderator",
-    "end": "2025-05-15T18:30:00Z"
+    "reason": "Spamming",
+    "start": "2025-03-21T12:00:00Z",
+    "end": "2025-03-28T12:00:00Z",
+    "name": "Notch",
+    "operator": "ModXYZ"
   }
 ]
 ```
 
-### 3. Retrieve All Active Punishments for a Player
-```kotlin
-api.getActivePunishments(uuid).thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Active Punishment: ${punishment.type}, Issued To: ${punishment.uuid}")
-    }
-}
-```
+### Additional Methods
+Other API methods follow the same usage pattern:
+- `getPunishmentHistory(uuid: String, type: String? = "ALL")`
+- `getBannedPlayers(limit: Int, offset: Int)`
+- `getHistoryBannedPlayers(limit: Int, offset: Int)`
 
-### 4. Retrieve Full Punishment History for a Player
-```kotlin
-api.getPunishmentHistory(uuid).thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Punishment History: ${punishment.type}, Issued To: ${punishment.uuid}")
-    }
-}
-```
-
-### 5. Retrieve Active Punishments for a Specific Type
-```kotlin
-api.getActivePunishments(uuid, "MUTE").thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Active Mute: ${punishment.type}, Issued To: ${punishment.uuid}")
-    }
-}
-```
-
-### 6. Retrieve Punishment History for a Specific Type
-```kotlin
-api.getPunishmentHistory(uuid, "BAN").thenAccept { punishments ->
-    punishments.forEach { punishment ->
-        println("Ban History: ${punishment.type}, Issued To: ${punishment.uuid}")
-    }
-}
-```
-
-## Example Plugin Integration
-Here's an example command that fetches punishment data for a player:
-
-```kotlin
-package pl.syntaxdevteam.punisher.test
-
-import org.bukkit.command.CommandSender
-import org.bukkit.plugin.java.JavaPlugin
-import pl.syntaxdevteam.punisher.api.PunisherXApi
-
-class PunisherXTest : JavaPlugin() {
-    private lateinit var api: PunisherXApi
-
-    override fun onEnable() {
-        api = server.servicesManager.load(PunisherXApi::class.java)
-            ?: run {
-                logger.severe("PunisherX API not found!")
-                return
-            }
-        logger.info("PunisherX API loaded!")
-    }
-
-    fun testAllMethods(sender: CommandSender, uuid: String) {
-        sender.sendMessage("§eTesting PunisherX API for UUID: $uuid")
-
-        api.getLastTenPunishmentHistory(uuid).thenAccept { punishments ->
-            sender.sendMessage("§aLast 10 Punishments:")
-            punishments.forEach { sender.sendMessage("§7- ${it.type} for ${it.reason}, until ${it.end}") }
-        }
-    }
-}
-```
-
-## Notes
-- Ensure that PunisherX is installed and running on the server.
-- API methods return `CompletableFuture`, so always use `.thenAccept {}` to handle responses asynchronously.
-- Punishment types include: `WARN`, `MUTE`, `JAIL`, `BAN`.
-
-This documentation provides everything needed to integrate and utilize the PunisherX API effectively. 🚀
+## Conclusion
+PunisherX API provides a simple and efficient way to retrieve punishment data for players. By following the examples above, developers can integrate this API seamlessly into their plugins.
 
