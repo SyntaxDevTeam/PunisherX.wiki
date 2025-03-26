@@ -90,7 +90,7 @@ Method: getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFu
 
 This method retrieves all active punishments for a player, with an optional filter by punishment type.
 
-### Punishment Types
+## Punishment Types
 PunisherX supports the following punishment types:
 - `KICK` - Player is kicked from the server.
 - `WARN` - Player receives a warning.
@@ -99,7 +99,7 @@ PunisherX supports the following punishment types:
 - `BAN` - Player is banned from the server.
 - `BANIP` - Player's IP is banned from the server.
 
-### Response Example
+## Response Example
 Each API call returns a list of `PunishmentData` objects:
 ```json
 [
@@ -126,7 +126,7 @@ Each API call returns a list of `PunishmentData` objects:
 ]
 ```
 
-### Additional Methods
+## Additional Methods
 Other available API methods include:
 - `getPunishmentHistory(uuid: String, type: String? = "ALL")`
 - `getBannedPlayers(limit: Int, offset: Int)`
