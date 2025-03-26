@@ -1,8 +1,8 @@
 ## Overview
-PunisherX API provides a way for developers to interact with the punishment system of the PunisherX plugin. It allows querying active punishments, punishment history, and specific details about banned players.
+The PunisherX API allows developers to interact with the punishment system of the PunisherX plugin. It provides methods to query active punishments, view a player’s punishment history, and retrieve details about banned players.
 
 ## Adding PunisherX to Your Project
-Since PunisherX is not yet available in a public repository, you need to add the compiled JAR manually to your project.
+Since PunisherX is not yet available in a public repository, you will need to manually add the compiled JAR file to your project.
 
 1. Download the latest version of PunisherX (`PunisherX-1.4.0-DEV-all.jar`).
 2. Place it in the `libs` directory of your project.
@@ -14,7 +14,10 @@ dependencies {
 }
 ```
 
-For Maven projects, use:
+For Maven Projects:
+Download the latest version of PunisherX.
+
+Add the following dependency to your pom.xml:
 ```xml
 <dependencies>
     <dependency>
@@ -28,12 +31,16 @@ For Maven projects, use:
 
 ## API Methods
 
-### Last 10 punishment history
-`getLastTenPunishmentHistory(uuid: String): CompletableFuture<List<PunishmentData>>`
-Retrieves the last ten punishment history records for a given player.
+**1. Retrieve the list of 10 last given punishments**
 
-#### Example Usage
-##### Kotlin
+Method: getLastTenPunishmentHistory(uuid: String): CompletableFuture<List<PunishmentData>>
+
+This method retrieves the last ten punishment records for a player.
+
+
+**Example Usage:**
+
+Kotlin:
 ```kotlin
 val api: PunisherXApi = server.servicesManager.load(PunisherXApi::class.java) ?: return
 api.getLastTenPunishmentHistory(player.uniqueId.toString()).thenAccept { punishments ->
@@ -42,7 +49,7 @@ api.getLastTenPunishmentHistory(player.uniqueId.toString()).thenAccept { punishm
     }
 }
 ```
-##### Java
+Java:
 ```java
 PunisherXApi api = Bukkit.getServer().getServicesManager().load(PunisherXApi.class);
 if (api == null) return;
@@ -52,13 +59,14 @@ api.getLastTenPunishmentHistory(player.getUniqueId().toString()).thenAccept(puni
     });
 });
 ```
+---
+**2. Retrieve the list of 10 last active punishments**
 
-### Last 10 active punishment
-`getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>`
-Retrieves the last ten active punishments for a given player.
+Method: getLastTenActivePunishments(uuid: String): CompletableFuture<List<PunishmentData>>
 
-#### Example Usage
-##### Kotlin
+**Example Usage:**
+
+Kotlin:
 ```kotlin
 api.getLastTenActivePunishments(player.uniqueId.toString()).thenAccept { punishments ->
     punishments.forEach {
@@ -66,7 +74,7 @@ api.getLastTenActivePunishments(player.uniqueId.toString()).thenAccept { punishm
     }
 }
 ```
-##### Java
+Java:
 ```java
 api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(punishments -> {
     punishments.forEach(punishment -> {
@@ -74,10 +82,13 @@ api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(puni
     });
 });
 ```
+---
 
-### Filtering active punishments
-`getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>`
-Retrieves all active punishments for a player, optionally filtered by type.
+**3. Filter Active Punishments**
+
+Method: getActivePunishments(uuid: String, type: String? = "ALL"): CompletableFuture<List<PunishmentData>>
+
+This method retrieves all active punishments for a player, with an optional filter by punishment type.
 
 ### Punishment Types
 PunisherX supports the following punishment types:
@@ -116,11 +127,9 @@ Each API call returns a list of `PunishmentData` objects:
 ```
 
 ### Additional Methods
-Other API methods follow the same usage pattern:
+Other available API methods include:
 - `getPunishmentHistory(uuid: String, type: String? = "ALL")`
 - `getBannedPlayers(limit: Int, offset: Int)`
 - `getHistoryBannedPlayers(limit: Int, offset: Int)`
 
-## Conclusion
-PunisherX API provides a simple and efficient way to retrieve punishment data for players. By following the examples above, developers can integrate this API seamlessly into their plugins.
 
