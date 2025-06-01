@@ -1,3 +1,8 @@
+**PunisherX 2.0** is a partially rewritten and improved version of the already excellent system for punishing players on the Minecraft server.
+
+Without going into more details about the changes: We focused primarily on performance and reducing the load on the databases and ultimately the entire server. We improved many of our internal functions or the way they are used and most importantly we put a lot of emphasis on the use of cache
+
+
 # New permissions system
 ## → Commands
 
