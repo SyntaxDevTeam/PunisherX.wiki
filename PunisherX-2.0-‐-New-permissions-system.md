@@ -17,6 +17,7 @@
 | `punisherx.cmd.banlist`      | Displays a list of all banned players.                                                                    |
 | `punisherx.cmd.check`        | Checks the punishments of a player.                                                                       |
 | `punisherx.cmd.history`      | Enables checking the entire penalty history of a given player. Not required if the player checks themselves. |
+| `punisherx.view_ip`        | Allows viewing the player's IP in the `/check` i `/history` command. |
 | `punisherx.cmd.clear_all`    | Enables clearing all active penalties for a given player.                                                 |
 
 
@@ -48,7 +49,7 @@
 | `punisherx.see.unwarn`     | Allows viewing unwarn punishments.                              |
 | `punisherx.see.kick`       | Allows viewing kick punishments.                                |
 | `punisherx.see.update`     | Allows viewing update notifications.                            |
-| `punisherx.view_ip`        | Allows viewing the player's IP in the `/check` i `/history` command. |
+
 
 
 ## Secondary permissions
