@@ -32,14 +32,6 @@
 | `punisherx.bypass.jail`  | Allows bypassing jail sentences.      |
 | `punisherx.bypass.kick`  | Allows bypassing kicks.               |
 
-
-## Secondary permissions for `/punisherx` and `/prx` commands
-
-| Uprawnienie              | Opis                                                  |
-|--------------------------|-------------------------------------------------------|
-| `punisherx.cmd.prx`      | Allows using the `/punisherx` i `/prx` command.       |
-
-
 ## Permissions to view messages
 
 | Uprawnienie                | Opis                                                           |
@@ -57,3 +49,10 @@
 | `punisherx.see.kick`       | Allows viewing kick punishments.                                |
 | `punisherx.see.update`     | Allows viewing update notifications.                            |
 | `punisherx.view_ip`        | Allows viewing the player's IP in the `/check` i `/history` command. |
+
+
+## Secondary permissions
+
+| Uprawnienie              | Opis                                                  |
+|--------------------------|-------------------------------------------------------|
+| `punisherx.cmd.prx`      | Allows using the `/punisherx` i `/prx` command.       |
