@@ -1,3 +1,4 @@
+# New permissions system
 ## Commands
 
 | Permissions                  | Description                                                                                                     |
@@ -57,3 +58,13 @@
 | Permissions              | Opis                                                  |
 |--------------------------|-------------------------------------------------------|
 | `punisherx.cmd.prx`      | Allows using the `/punisherx` i `/prx` command.       |
+
+# New commands and settings
+
+## Commands
+
+| Command              | Opis                                                  |
+|--------------------------|-------------------------------------------------------|
+| `/setjail`      | Improved the existing `/setjail` command for setting the jail location.       |
+| `/setspawn`     | Added new commands for setting respawn location after serving a prison sentence |
+
