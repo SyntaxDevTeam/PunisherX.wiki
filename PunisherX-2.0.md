@@ -1,5 +1,5 @@
 # New permissions system
-## Commands
+## → Commands
 
 | Permissions                  | Description                                                                                                     |
 |------------------------------|----------------------------------------------------------------------------------------------------------|
@@ -22,7 +22,7 @@
 | `punisherx.cmd.clear_all`    | Enables clearing all active penalties for a given player.                                                 |
 
 
-## Bypass permissions
+## → Bypass permissions
 
 | Permissions              | Description                                  |
 |--------------------------|---------------------------------------|
@@ -34,7 +34,7 @@
 | `punisherx.bypass.jail`  | Allows bypassing jail sentences.      |
 | `punisherx.bypass.kick`  | Allows bypassing kicks.               |
 
-## Permissions to view messages
+## → Permissions to view messages
 
 | Permissions                | Description                                                           |
 |----------------------------|----------------------------------------------------------------|
@@ -53,7 +53,7 @@
 
 
 
-## Secondary permissions
+## → Secondary permissions
 
 | Permissions              | Opis                                                  |
 |--------------------------|-------------------------------------------------------|
@@ -61,7 +61,7 @@
 
 # New commands and settings
 
-## Commands
+## → Commands
 
 | Command              | Opis                                                  |
 |--------------------------|-------------------------------------------------------|
