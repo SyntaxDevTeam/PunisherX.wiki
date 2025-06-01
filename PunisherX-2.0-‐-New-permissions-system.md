@@ -1,4 +1,4 @@
-## Command
+## Commands
 
 | Permissions                  | Description                                                                                                     |
 |------------------------------|----------------------------------------------------------------------------------------------------------|
@@ -34,7 +34,7 @@
 
 ## Permissions to view messages
 
-| Uprawnienie                | Opis                                                           |
+| Permissions                | Description                                                           |
 |----------------------------|----------------------------------------------------------------|
 | `punisherx.see`            | Allows viewing all punishments.                                 |
 | `punisherx.see.ban`        | Allows viewing ban punishments.                                 |
@@ -53,6 +53,6 @@
 
 ## Secondary permissions
 
-| Uprawnienie              | Opis                                                  |
+| Permissions              | Opis                                                  |
 |--------------------------|-------------------------------------------------------|
 | `punisherx.cmd.prx`      | Allows using the `/punisherx` i `/prx` command.       |
