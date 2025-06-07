@@ -2,31 +2,39 @@
 The PunisherX API allows developers to interact with the punishment system of the PunisherX plugin. It provides methods to query active punishments, view a player’s punishment history, and retrieve details about banned players.
 
 ## Adding PunisherX to Your Project
-Since PunisherX is not yet available in a public repository, you will need to manually add the compiled JAR file to your project.
+Add PunisherX API to your project using the methods below...
 
-1. Download the latest version of PunisherX (`PunisherX-1.4.0-DEV-all.jar`).
-2. Place it in the `libs` directory of your project.
-3. Add the following line to your `build.gradle.kts`:
-
+For Gradle (kotlin):
 ```kotlin
-dependencies {
-    compileOnly(files("libs/PunisherX-1.4.0-DEV-all.jar"))
+repositories {
+    maven {
+        name = "syntaxdevteam-releases"
+        url  = uri("https://nexus.syntaxdevteam.pl/repository/maven-releases/")
+    }
 }
 ```
 
-For Maven Projects:
-Download the latest version of PunisherX.
+```kotlin
+dependencies {
+    compileOnly("pl.syntaxdevteam.punisher:PunisherX:1.4.0")
+}
+```
 
-Add the following dependency to your pom.xml:
+If you are using maven, you can add API to your plugin by adding it to pom.xml like so...
 ```xml
-<dependencies>
-    <dependency>
-        <groupId>pl.syntaxdevteam</groupId>
-        <artifactId>PunisherX</artifactId>
-        <version>1.4.0-DEV</version>
-        <scope>provided</scope>
-    </dependency>
-</dependencies>
+<repository>
+  <id>syntaxdevteam-releases</id>
+  <url>https://nexus.syntaxdevteam.pl/repository/maven-releases/</url>
+</repository>
+```
+
+
+```xml
+<dependency>
+  <groupId>pl.syntaxdevteam.punisher</groupId>
+  <artifactId>PunisherX</artifactId>
+  <version>1.4.0</version>
+</dependency>
 ```
 
 ## API Methods
@@ -42,22 +50,47 @@ This method retrieves the last ten punishment records for a player.
 
 Kotlin:
 ```kotlin
-val api: PunisherXApi = server.servicesManager.load(PunisherXApi::class.java) ?: return
-api.getLastTenPunishmentHistory(player.uniqueId.toString()).thenAccept { punishments ->
-    punishments.forEach {
-        println("Punishment: ${it.type}, Reason: ${it.reason}, Operator: ${it.operator}")
+    override fun onEnable() {
+        val api = server.servicesManager
+            .load(PunisherXApi::class.java)
+            ?: run {
+                logger.severe("PunisherX API is not available – disabling plugin.")
+                server.pluginManager.disablePlugin(this)
+                return;
+            }
     }
-}
 ```
+```kotlin
+api.getLastTenPunishmentHistory(player.uniqueId.toString())
+    .thenAccept { list ->
+        list.forEach {
+            println("Punishment: ${it.type}, Reason: ${it.reason}, Operator: ${it.operator}")
+        }
+    }
+```
+
 Java:
 ```java
-PunisherXApi api = Bukkit.getServer().getServicesManager().load(PunisherXApi.class);
-if (api == null) return;
-api.getLastTenPunishmentHistory(player.getUniqueId().toString()).thenAccept(punishments -> {
-    punishments.forEach(punishment -> {
-        System.out.println("Punishment: " + punishment.getType() + ", Reason: " + punishment.getReason() + ", Operator: " + punishment.getOperator());
-    });
-});
+@Override
+public void onEnable() {
+    PunisherXApi api = getServer().getServicesManager()
+        .load(PunisherXApi.class);
+    if (api == null) {
+        getLogger().severe("PunisherX API is not available – disabling plugin.");
+        getServer().getPluginManager().disablePlugin(this);
+        return;
+    }
+
+    // API Usage Example
+    api.getLastTenPunishmentHistory(player.getUniqueId().toString())
+        .thenAccept(list -> {
+            for (PunishmentData data : list) {
+                System.out.println("Punishment: " + data.getType() +
+                    ", Reason: " + data.getReason() +
+                    ", Operator: " + data.getOperator());
+            }
+        });
+}
 ```
 ---
 **2. Retrieve the list of 10 last active punishments**
@@ -68,19 +101,24 @@ Method: getLastTenActivePunishments(uuid: String): CompletableFuture<List<Punish
 
 Kotlin:
 ```kotlin
-api.getLastTenActivePunishments(player.uniqueId.toString()).thenAccept { punishments ->
-    punishments.forEach {
+api.getLastTenActivePunishments(player.uniqueId.toString())
+    .thenAccept { list ->
+        list.forEach {
         println("Active Punishment: ${it.type}, Reason: ${it.reason}, Ends: ${it.end}")
     }
 }
 ```
 Java:
 ```java
-api.getLastTenActivePunishments(player.getUniqueId().toString()).thenAccept(punishments -> {
-    punishments.forEach(punishment -> {
-        System.out.println("Active Punishment: " + punishment.getType() + ", Reason: " + punishment.getReason() + ", Ends: " + punishment.getEnd());
+    // API Usage Example
+    api.getLastTenActivePunishments(player.getUniqueId().toString())
+    .thenAccept(list -> {
+        for (PunishmentData data : list) {
+            System.out.println("Active Punishment: " + data.getType() +
+                ", Reason: " + data.getReason() +
+                ", Ends: " + data.getEnd());
+        }
     });
-});
 ```
 ---
 
