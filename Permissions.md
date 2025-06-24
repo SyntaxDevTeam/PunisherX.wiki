@@ -1,4 +1,4 @@
-
+### **Note! If you are using the latest version 1.4.1+ check the [new permissions](https://github.com/SyntaxDevTeam/PunisherX/wiki/PunisherX-2.0#new-permissions-system).**
 
 The plugin offers a comprehensive set of permissions to manage access to its various features. Below is a categorized list of available permissions along with their descriptions.
 
