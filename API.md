@@ -16,7 +16,7 @@ repositories {
 
 ```kotlin
 dependencies {
-    compileOnly("pl.syntaxdevteam.punisher:PunisherX:1.4.0")
+    compileOnly("pl.syntaxdevteam.punisher:PunisherX:1.4.1")
 }
 ```
 
@@ -33,7 +33,7 @@ If you are using maven, you can add API to your plugin by adding it to pom.xml l
 <dependency>
   <groupId>pl.syntaxdevteam.punisher</groupId>
   <artifactId>PunisherX</artifactId>
-  <version>1.4.0</version>
+  <version>1.4.1</version>
 </dependency>
 ```
 
