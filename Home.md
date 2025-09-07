@@ -1,34 +1,39 @@
-Welcome to the PunisherX wiki!
+# Welcome to the PunisherX wiki!
 
-This is a comprehensive punishment system that offers warnings, mutes, bans, IP bans (including temporary ones), and kicks. With the Check function, you can quickly check the current penalties imposed on a player. The plugin includes customizable templates for punishment reasons, making it easier to issue them quickly. Our PunisherX plugin offers a complete message file that allows modification and translation of all messages with full support for Minimessage. Additionally, the plugin has a detailed configuration file with many useful settings. The plugin is optimized for Paper servers and their forks, such as Pufferfish and Purpur. It supports both MySQL/MariaDB for synchronization between multiple servers and a local SQLite database for high performance.
+PunisherX is a comprehensive punishment system for Paper/Folia-based Minecraft servers. It covers commands such as `kick`, `warn`, `mute`, `jail`, `ban`, and `ban-ip` (temporary or permanent), plus utilities like `/check`, `/history`, and `/banlist` for quick monitoring. Customizable punishment templates ensure consistent enforcement, and a fully translatable message file supports MiniMessage, Legacy, and plain Minecraft formatting. The plugin includes a rich configuration file and supports MySQL/MariaDB or PostgreSQL for multi-server synchronization, with SQLite or H2 available for lightweight standalone use.
 
 ## Information
-* [x] PunisherX is designed specifically for the latest version of Minecraft from 1.20.6 to 1.21+
-* [x] Written and optimized for the Paper engine, and thus also for its modifications such as Pufferfish, Purpur and Leaves
-* [x] Requires Java 21 or newer to work properly
-* [x] Written in the modern programming language Kotlin, which is more expressive and safer than Java.
-* [x] Language file with full support for Minimessage and Legacy (Minecraft) formatting
-* [x] Extensive configuration file for flexible settings. Check the default settings here
-* [x] Update notification system with the option to set automatic plugin updates.
-* [x] Geolocation for administration insight. However, you need to set the appropriate license key in the config.
+- Designed for Minecraft 1.20.6 - 1.21+ optimized for Paper, Pufferfish, Purpur, and Leaves forks (while maintaining full compatibility with Folia!)
+- Written in modern Kotlin requires Java 21 or newer  
+- Language file with full MiniMessage and Legacy formatting support  
+- Supports MySQL/MariaDB, PostgreSQL, SQLite, and H2 databases  
+- Extensive configuration file [see the default settings here](https://github.com/SyntaxDevTeam/PunisherX/blob/main/src/main/resources/config.yml)  
+- Optional update checker with automatic plugin updates  
+- IP geolocation lookup (requires a free MaxMind license key)  
+- Discord webhook integration and PlaceholderAPI support  
+- Simple database export/import/migrate commands, fallback ban system, and one-command penalty clearance  
+- Full jail system via command or configuration  
 
-If you have any questions, you might find the solution on our  [Discord](https://discord.gg/Zk6mxv7eMh)
+If you have questions, join our [Discord](https://discord.gg/Zk6mxv7eMh).
 
 ## Download
-* Always up-to-date stable version available for download on Hangar [![Available on Hangar](https://img.shields.io/hangar/dt/PunisherX)](https://hangar.papermc.io/SyntaxDevTeam/PunisherX)
-* You can also build the development version yourself from [![Available on GitHub](https://img.shields.io/badge/GitHub.com-PunisherX-green)](https://github.com/SyntaxDevTeam/PunisherX)
+- Stable releases on Hangar  
+  [![Available on Hangar](https://img.shields.io/hangar/dt/PunisherX)](https://hangar.papermc.io/SyntaxDevTeam/PunisherX)  
+- Development versions from  
+  [![GitHub - PunisherX](https://img.shields.io/badge/GitHub.com-PunisherX-green)](https://github.com/SyntaxDevTeam/PunisherX)
 
 ## Installation
-* Download the latest version of the plugin from the releases section.
-* Place the JAR file in the plugins folder on your server.
-* Start the Minecraft server.
-* Configuration: In the config.yml file, you will find a rich set of configuration options.
+1. Download the latest PunisherX release  
+2. Place the JAR file in your server’s `plugins` folder  
+3. Start your Minecraft server  
+4. Configure the plugin through `config.yml`
+5. Restart your Minecraft server
+6. Enjoy.
 
 ## Contact
-If you have any questions or need help, feel free to contact us on our [Discord](https://discord.gg/Zk6mxv7eMh) or write directly on PM
+Need help or have questions? Reach out on our [Discord](https://discord.gg/Zk6mxv7eMh).
 
 ## License
-This plugin is available under the MIT license. Details can be found in the LICENSE file.
+This plugin is licensed under the MIT License. See the [LICENSE](https://github.com/SyntaxDevTeam/PunisherX/blob/main/LICENSE) file for details.
 
-
-**Thank you for using PunisherX! I hope it meets your expectations. 😊**
+**Thank you for using PunisherX! We hope it meets your expectations. 😊**
