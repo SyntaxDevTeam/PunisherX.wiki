@@ -28,7 +28,7 @@ The plugin offers a comprehensive set of permissions to manage access to its var
 | `punisherx.manage.set_jail` | Allows setting the jail location. |
 | `punisherx.manage.set_spawn` | Allows setting the respawn location after jail. |
 
-### Wide cards
+### wildcard
 | Permission | Description |
 | --- | --- |
 | `punisherx.owner` | Allows using all PunisherX commands. |
