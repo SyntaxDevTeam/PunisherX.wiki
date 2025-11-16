@@ -1,55 +1,51 @@
-### **Note! If you are using the latest version 1.4.1+ check the [new permissions](https://github.com/SyntaxDevTeam/PunisherX/wiki/PunisherX-2.0#new-permissions-system).**
-
 The plugin offers a comprehensive set of permissions to manage access to its various features. Below is a categorized list of available permissions along with their descriptions.
 
-## Command Permissions
+| Permissions                  | Description                                                                                                     |
+|------------------------------|----------------------------------------------------------------------------------------------------------|
+| `punisherx.owner`            | Allows using the All PunisherX commands.                                                                 |
+| `punisherx.cmd.ban`          | Allows banning a player, preventing them from joining the server.                                        |
+| `punisherx.cmd.banip`        | Enables banning a player's IP address, blocking access from that address.                                |
+| `punisherx.cmd.unban`        | Allows unbanning a player or IP address.                                                                 |
+| `punisherx.cmd.jail`         | Allows jailing a player in a specified location for a set duration.                                      |
+| `punisherx.cmd.unjail`       | Allows releasing a player from jail.                                                                     |
+| `punisherx.cmd.kick`         | Enables kicking a player from the server with a specified reason.                                        |
+| `punisherx.cmd.mute`         | Allows muting a player, preventing them from sending messages.                                            |
+| `punisherx.cmd.unmute`       | Allows unmuting a player, restoring their ability to send messages.                                      |
+| `punisherx.cmd.warn`         | Allows warning a player with a specified reason.                                                         |
+| `punisherx.cmd.unwarn`       | Allows removing a warning from a player.                                                                  |
+| `punisherx.cmd.change_reason`| Allows changing the reason for a punishment.                                                              |
+| `punisherx.cmd.banlist`      | Displays a list of all banned players.                                                                    |
+| `punisherx.cmd.check`        | Checks the punishments of a player.                                                                       |
+| `punisherx.cmd.history`      | Enables checking the entire penalty history of a given player. Not required if the player checks themselves. |
+| `punisherx.view_ip`        | Allows viewing the player's IP in the `/check` i `/history` command. |
+| `punisherx.cmd.clear_all`    | Enables clearing all active penalties for a given player.                                                 |
 
-| Permission               | Description                                                                                      |
-|--------------------------|--------------------------------------------------------------------------------------------------|
-| `punisherx.warn`         | Allows issuing warnings to players.                                                              |
-| `punisherx.unwarn`       | Enables revoking the last warning given to a player.                                            |
-| `punisherx.mute`         | Allows muting a player, preventing them from writing in public chat.                             |
-| `punisherx.unmute`       | Enables unmuting a player.                                                                       |
-| `punisherx.ban`          | Allows banning a player, preventing them from joining the server.                                |
-| `punisherx.banip`        | Enables banning a player's IP address, blocking access from that address.                        |
-| `punisherx.unban`        | Allows unbanning a player or IP address.                                                         |
-| `punisherx.clearall`     | Enables clearing all active penalties for a given player.                                        |
-| `punisherx.jail`         | Allows jailing a player in a specified location for a set duration.                              |
-| `punisherx.unjail`       | Enables releasing a player from jail, teleporting them to "World Spawn."                         |
-| `punisherx.setjail`      | Allows setting the jail area with a specified radius.                                            |
-| `punisherx.kick`         | Enables kicking a player from the server with a specified reason.                                |
-| `punisherx.check`        | Allows checking the active penalties of a given player. Not required if the player checks themselves. |
-| `punisherx.view_ip`      | Allows viewing the player's IP in the `/check` command.                                          |
-| `punisherx.history`      | Enables checking the entire penalty history of a given player. Not required if the player checks themselves. |
-| `punisherx.banlist`      | Displays a list of all banned players.                                                           |
-| `punisherx.help`         | Displays the help screen with available commands.                                                |
-| `punisherx.version`      | Shows the current version of the plugin with information about it.                               |
-| `punisherx.reload`       | Allows reloading the config file.                                                                |
-| `punisherx.export`       | Enables making a database backup.                                                                |
-| `punisherx.import`       | Allows importing a database backup.                                                              |
 
-## Visibility of Chat Messages
+## → Bypass permissions
 
-| Permission                  | Description                                                                                      |
-|-----------------------------|--------------------------------------------------------------------------------------------------|
-| `punisherx.see.ban`         | Allows viewing ban notifications in chat.                                                        |
-| `punisherx.see.banip`       | Allows viewing IP ban notifications in chat.                                                     |
-| `punisherx.see.unban`       | Allows viewing unban notifications in chat.                                                      |
-| `punisherx.see.jail`        | Allows viewing jail notifications in chat.                                                       |
-| `punisherx.see.unjail`      | Allows viewing unjail notifications in chat.                                                     |
-| `punisherx.see.mute`        | Allows viewing mute notifications in chat.                                                       |
-| `punisherx.see.warns`       | Allows viewing warning notifications in chat.                                                    |
-| `punisherx.see.kick`        | Allows viewing kick notifications in chat.                                                       |
-| `punisherx.update.notify`   | Notifies about plugin updates.                                                                   |
+| Permissions              | Description                                  |
+|--------------------------|---------------------------------------|
+| `punisherx.bypass`       | Allows bypassing all punishments.     |
+| `punisherx.bypass.warn`  | Allows bypassing warnings.            |
+| `punisherx.bypass.mute`  | Allows bypassing mutes.               |
+| `punisherx.bypass.ban`   | Allows bypassing bans.                |
+| `punisherx.bypass.banip` | Allows bypassing IP bans.             |
+| `punisherx.bypass.jail`  | Allows bypassing jail sentences.      |
+| `punisherx.bypass.kick`  | Allows bypassing kicks.               |
 
-## Bypass Permissions
+## → Permissions to view messages
 
-These permissions prevent the execution of specific commands on authorized users.
-
-| Permission                    | Description                                                                                      |
-|-------------------------------|--------------------------------------------------------------------------------------------------|
-| `punisherx.bypass.warn`       | Prevents warnings from being issued to the user.                                                 |
-| `punisherx.bypass.mute`       | Prevents the user from being muted.                                                              |
-| `punisherx.bypass.jail`       | Prevents the user from being jailed.                                                             |
-| `punisherx.bypass.ban`        | Prevents the user from being banned.                                                             |
-| `punisherx.bypass.banip`      | Prevents the user's IP from being banned. Does not work when using the IP number directly.       |
+| Permissions                | Description                                                           |
+|----------------------------|----------------------------------------------------------------|
+| `punisherx.see`            | Allows viewing all punishments.                                 |
+| `punisherx.see.ban`        | Allows viewing ban punishments.                                 |
+| `punisherx.see.banip`      | Allows viewing IP ban punishments.                              |
+| `punisherx.see.unban`      | Allows viewing unban punishments.                               |
+| `punisherx.see.jail`       | Allows viewing jail punishments.                                |
+| `punisherx.see.unjail`     | Allows viewing unjail punishments.                              |
+| `punisherx.see.mute`       | Allows viewing mute punishments.                                |
+| `punisherx.see.unmute`     | Allows viewing unmute punishments.                              |
+| `punisherx.see.warn`       | Allows viewing warn punishments.                                |
+| `punisherx.see.unwarn`     | Allows viewing unwarn punishments.                              |
+| `punisherx.see.kick`       | Allows viewing kick punishments.                                |
+| `punisherx.see.update`     | Allows viewing update notifications.                            |
