@@ -5,7 +5,6 @@ The plugin offers a comprehensive set of permissions to manage access to its var
 
 | Permission | Description |
 | --- | --- |
-| `punisherx.owner` | Allows using all PunisherX commands. |
 | `punisherx.cmd.ban` | Allows banning a player, preventing them from joining the server. |
 | `punisherx.cmd.banip` | Enables banning a player's IP address, blocking access from that address. |
 | `punisherx.cmd.unban` | Allows unbanning a player or IP address. |
@@ -24,12 +23,20 @@ The plugin offers a comprehensive set of permissions to manage access to its var
 | `punisherx.cmd.clear_all` | Enables clearing all active penalties for a given player. |
 | `punisherx.cmd.prx` | Allows using `/punisherx` (alias `/prx`) and utilities such as `/langfix`, `/panel`, reload, export/import, and migrate. |
 | `punisherx.cmd.panel` | Reserved for the `/panel` GUI command (currently governed by `punisherx.cmd.prx`). |
+| --- | --- |
+| `punisherx.manage` | Allows managing the plugin (configuration-level actions). |
 | `punisherx.manage.set_jail` | Allows setting the jail location. |
 | `punisherx.manage.set_spawn` | Allows setting the respawn location after jail. |
-| `punisherx.manage` | Allows managing the plugin (configuration-level actions). |
+
+### Wide cards
+| Permission | Description |
+| --- | --- |
+| `punisherx.owner` | Allows using all PunisherX commands. |
 | `punisherx.cmd.*` | Grants access to all PunisherX commands. |
 | `punisherx.manage.*` | Grants access to all management commands. |
-| `punisherx.see.*` | Grants access to all notification-viewing permissions. |
+| `punisherx.see.*` | Allows visibility of all punishment chat notifications. |
+| `punisherx.bypass.*` | Prevents punishments from being applied to the user. |
+
 
 ### Bypass permissions
 
@@ -42,7 +49,6 @@ The plugin offers a comprehensive set of permissions to manage access to its var
 | `punisherx.bypass.banip` | Allows bypassing IP bans. |
 | `punisherx.bypass.jail` | Allows bypassing jail sentences. |
 | `punisherx.bypass.kick` | Allows bypassing kicks. |
-| `punisherx.bypass.*` | Prevents punishments from being applied to the user. |
 
 ### Permissions to view messages
 
@@ -60,4 +66,3 @@ The plugin offers a comprehensive set of permissions to manage access to its var
 | `punisherx.see.unwarn` | Allows viewing unwarn punishments. |
 | `punisherx.see.kick` | Allows viewing kick punishments. |
 | `punisherx.see.update` | Allows viewing update notifications. |
-| `punisherx.see.*` | Allows visibility of all punishment chat notifications. |
