@@ -14,7 +14,7 @@ repositories {
     }
 }
 dependencies {
-    compileOnly("pl.syntaxdevteam.punisher:PunisherX:1.4.1") // use latest release
+    compileOnly("pl.syntaxdevteam.punisher:PunisherX:1.6.0") // use latest release
 }
 ```
 
@@ -28,7 +28,7 @@ dependencies {
 <dependency>
   <groupId>pl.syntaxdevteam.punisher</groupId>
   <artifactId>PunisherX</artifactId>
-  <version>1.4.1</version>
+  <version>1.6.0</version>
   <scope>provided</scope>
 </dependency>
 ```
