@@ -1,5 +1,3 @@
-# Placeholders 
-
 This document describes all placeholders supported by `PlaceholderHandler`, along with their behavior, requirements, and usage examples. The expansion identifier is `prx`, so each placeholder should be written in the `%prx_<name>%` format.
 
 ## General rules
