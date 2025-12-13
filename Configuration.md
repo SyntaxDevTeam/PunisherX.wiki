@@ -4,7 +4,7 @@ This page explains every configurable option in `config.yml`, how to tune it, an
 - PunisherX tracks a `config-version` in your file. On startup and `/punisherx reload`, the plugin compares it to the built-in template and automatically merges new keys while keeping your values intact.
 - When migrating from older versions, PunisherX also creates a backup named `config.yml.<oldVersion>.bak` before touching your file, so you can always roll back.
 - No manual resets are needed—drop in a new JAR and your configuration is upgraded to the latest schema with your custom settings preserved.
-
+> Note: Applies only to versions 1.6 and higher
 ## Global scope (experimental phase)
 - `server` — logical server name used to scope punishments across a network; keep `"network"` to apply everywhere, or set per-server names (e.g., `"survival"`, `"skyblock"`) to isolate punishments.
 
@@ -53,3 +53,6 @@ This page explains every configurable option in `config.yml`, how to tune it, an
 ## Debugging and telemetry
 - `debug` — enable verbose logging.
 - `stats.enabled` — toggle anonymous stats collection.
+
+---
+> Warning! Features and settings marked as **experimental** may function incorrectly or not at all, and the author advises against using them on production servers.
