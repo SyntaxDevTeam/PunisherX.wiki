@@ -15,7 +15,7 @@
 * `/history <player> (page)` — paginated history of all punishments for a player.
 * `/banlist (page) [--h]` — paginated list of currently banned players, with `--h` to show historical bans.
 
-**Administrative utilities**
+## Administrative utilities
 
 * `/punisherx|/prx help|version|reload|export|import|migrate <from> <to> [--force]` — main admin command for help, config reloads, and database export/import/migration (requires confirmation unless `--force`).
 * `/panel` — opens the PunisherX GUI dashboard when enabled
