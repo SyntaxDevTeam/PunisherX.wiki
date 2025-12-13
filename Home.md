@@ -17,6 +17,23 @@ PunisherX is a comprehensive punishment system for Paper/Folia-based Minecraft s
 
 If you have questions, join our [Discord](https://discord.gg/Zk6mxv7eMh).
 
+## Get started
+
+### Download
+* Always up-to-date stable version available for download on:
+  * Modrinth ![Modrinth Downloads](https://img.shields.io/modrinth/dt/VCNRcwC2)
+  * Hangar   [![Available on Hangar](https://img.shields.io/hangar/dt/PunisherX)](https://hangar.papermc.io/SyntaxDevTeam/PunisherX)
+* SNAPSHOT and DEV versions available immediately on Github [![GitHub Release Date](https://img.shields.io/github/release-date/SyntaxDevTeam/PunisherX)](https://github.com/SyntaxDevTeam/PunisherX/releases)
+* You can also build the development version yourself [![Available on GitHub](https://img.shields.io/badge/GitHub.com-PunisherX-green)](https://github.com/SyntaxDevTeam/PunisherX) or download the last valid build [![Build Plugin](https://github.com/SyntaxDevTeam/PunisherX/actions/workflows/gradle.yml/badge.svg?branch=main)](https://github.com/SyntaxDevTeam/PunisherX/actions/workflows/gradle.yml)
+
+### Installation
+1. Download the latest PunisherX release  
+2. Place the JAR file in your server’s `plugins` folder  
+3. Start your Minecraft server  
+4. Configure the plugin through `config.yml`
+5. Restart your Minecraft server
+6. Enjoy.
+
 ## Contact
 Need help or have questions? Reach out on our [Discord](https://discord.gg/Zk6mxv7eMh).
 
