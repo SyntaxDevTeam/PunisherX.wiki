@@ -1,4 +1,3 @@
-# Commands
 ## Basic commands
 * `/ban <player> (time) <reason> [--force]` — bans and immediately kicks the player if online, falling back to the Paper `PROFILE` ban list when the database is unavailable.
 * `/banip <ip|player|uuid> (time) <reason> [--force]` — bans every IP associated with the target, dispatching Paper's `ban-ip` command as a fallback on database errors and kicking online targets.
