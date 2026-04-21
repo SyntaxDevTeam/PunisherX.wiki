@@ -65,8 +65,8 @@ A full list of commands and permissions is available in the **[Wiki](https://git
 
 Looking for a practical setup and operations walkthrough? Start with:
 
-* **Admin Guide (EN)**: [docs/WIKI/EN/ADMIN-GUIDE.md](docs/WIKI/EN/ADMIN-GUIDE.md)
-* **Admin Guide (PL)**: [docs/WIKI/PL/ADMIN-GUIDE.md](docs/WIKI/PL/ADMIN-GUIDE.md)
+* **Admin Guide (EN)**: [docs/WIKI/EN/ADMIN-GUIDE.md](https://github.com/SyntaxDevTeam/PunisherX/tree/main/docs/WIKI/EN/ADMIN-GUIDE.md)
+* **Admin Guide (PL)**: [docs/WIKI/PL/ADMIN-GUIDE.md](https://github.com/SyntaxDevTeam/PunisherX/tree/main/docs/WIKI/PL/ADMIN-GUIDE.md)
 
 ## 📞 Contact
 
