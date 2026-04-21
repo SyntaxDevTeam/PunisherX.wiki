@@ -1,5 +1,3 @@
-# Admin Guide
-
 > A practical guide for server owners and junior moderators: from installation and configuration to debugging and troubleshooting.
 
 <img width="25%" height="25%" alt="PunisherX" src="https://raw.githubusercontent.com/SyntaxDevTeam/PunisherX/main/assets/PunisherX.png" />
